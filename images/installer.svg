@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="290" height="62" viewBox="0 0 290 62" role="img" aria-labelledby="titre">
+  <title id="titre">Installer Issou.AI pour Windows x64</title>
+  <defs><linearGradient id="or" x2="1" y2="1"><stop stop-color="#ffe294"/><stop offset="1" stop-color="#ffa91d"/></linearGradient></defs>
+  <rect x="1" y="1" width="288" height="60" rx="14" fill="url(#or)" stroke="#ffb132"/>
+  <g transform="translate(22 18)" fill="none" stroke="#291807" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M13 1v16m-7-7 7 7 7-7M2 17v5q0 3 3 3h16q3 0 3-3v-5"/></g>
+  <g fill="#24160f" font-family="Segoe UI,Arial,sans-serif"><text x="64" y="28" font-size="19" font-weight="700">Installer Issou.AI</text><text x="64" y="46" font-size="13">Installation et mise à jour</text></g>
+  <path d="m257 25 6 6-6 6" fill="none" stroke="#281309" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

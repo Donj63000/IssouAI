@@ -5,6 +5,7 @@ Modèles hors du paquet
 Qwen Team / Alibaba, quantification GGUF Unsloth, licence Apache 2.0.
 https://huggingface.co/unsloth/Qwen3.8-27B-GGUF/tree/acb953b129cc8c4f412388eef58489503e5eabe8
 https://huggingface.co/unsloth/Qwen3.5-9B-GGUF/tree/3885219b6810b007914f3a7950a8d1b469d598a5
+https://huggingface.co/unsloth/Qwen3.5-4B-GGUF/tree/e87f176479d0855a907a41277aca2f8ee7a09523
 Qwen-Apache-2.0.txt contient le texte de la licence. Aucun poids n’est redistribué dans le programme.
 
 Moteur distribué

@@ -1,55 +1,101 @@
 <p align="center">
-  <img src="images/panda.png" width="92" alt="Panda à l’écharpe rouge">
+  <img src="images/issou.png" alt="Issou.AI • Ton assistant IA en local • Donj Dev pour Windows x64" width="100%">
 </p>
-
-<h1 align="center">Issou.AI</h1>
-<p align="center">Assistant IA local en français pour Windows x64 · Donj Dev</p>
 
 <p align="center">
-  <a href="https://github.com/Donj63000/IssouAI/releases/download/v0.2.0-beta/IssouInstallV0.2.0.exe"><strong>⬇ Télécharger Issou.AI pour Windows · 76,2 Mo</strong></a><br>
-  <a href="https://github.com/Donj63000/IssouAI/releases/tag/v0.2.0-beta">V0.2.0 BÊTA</a> ·
-  <a href="https://github.com/Donj63000/IssouAI/releases/download/v0.2.0-beta/IssouInstallV0.2.0.exe.sha256">Empreinte SHA-256</a> ·
-  <a href="#installation">Installation</a>
+  <strong>Discute en français, prépare un rapport ou travaille sur ton code avec Qwen sur ton PC.</strong><br>
+  Choisis ton modèle au premier lancement de l’installateur. Une fois les fichiers prêts, tu peux discuter hors ligne.
 </p>
 
-![Accueil d’Issou.AI avec le modèle local](images/chat.jpg)
+<p align="center">
+  <a href="https://github.com/Donj63000/IssouAI/releases/download/v0.4.0-beta/IssouInstallV0.4.0.exe"><img src="images/installer.svg" alt="Télécharger l’installateur Windows x64" width="290"></a>
+  &nbsp;
+  <a href="https://github.com/Donj63000/IssouAI/releases/download/v0.4.0-beta/IssouAI-v0.4.0-beta.exe"><img src="images/application.svg" alt="Télécharger l’EXE seul, moteur et modèle requis" width="248"></a>
+</p>
 
-**Chat et recherches** répond en français et peut consulter le Web avec ton accord. **Working** organise une recherche, vérifie ses sources et prépare des rapports PDF, HTML ou Markdown. **Dev** ouvre un projet, prépare des correctifs et exécute des tests dans les limites des accès accordés.
+<p align="center">
+  <a href="https://github.com/Donj63000/IssouAI/releases/tag/v0.4.0-beta"><strong>V0.4.0 BÊTA</strong></a> ·
+  <a href="https://github.com/Donj63000/IssouAI/releases/download/v0.4.0-beta/IssouAI-apercu.mp4">Démo de 23 s</a> ·
+  <a href="#modeles">Comparer les modèles</a> ·
+  <a href="#installation">Mettre à jour</a> ·
+  <a href="https://github.com/Donj63000/IssouAI/releases/download/v0.4.0-beta/SHA256SUMS.txt">SHA-256</a>
+</p>
 
-## Installation
+<a name="modeles"></a>
 
-1. Télécharge [IssouInstallV0.2.0.exe](https://github.com/Donj63000/IssouAI/releases/download/v0.2.0-beta/IssouInstallV0.2.0.exe). C’est le seul fichier nécessaire pour lancer l’installation.
-2. Prévois une connexion Internet et environ **20 Go libres** pour le modèle principal. Choisis **Qwen 3.8 27B** (16,56 Go) ou le modèle plus léger **Qwen 3.5 9B** (5,68 Go).
-3. Clique sur **Installer et ouvrir**. L’installateur prépare le moteur llama.cpp, Python et les composants de base. Si WebView2 manque, Windows peut demander un accord supplémentaire.
-4. Après le premier démarrage, désactive **Web** pour discuter hors ligne. Les outils de développement supplémentaires se préparent à la demande.
+## Choisir son modèle
 
-> **Bêta Windows x64** · L’installateur n’est pas signé. Windows peut indiquer un éditeur inconnu. Le parcours local a été testé avec le 9B sur RTX 4060 Laptop. L’installation sur Windows vierge et le 27B sur Radeon RX 7900 XT restent à valider.
+| Modèle | Taille | Usage conseillé |
+| :--- | ---: | :--- |
+| [Qwen 3.5 **4B**](https://huggingface.co/unsloth/Qwen3.5-4B-GGUF) | **2,74 Go** | Reformulation et questions courtes sur un PC avec peu de mémoire. |
+| [Qwen 3.5 **9B**](https://huggingface.co/unsloth/Qwen3.5-9B-GGUF) | **5,68 Go** | Conversations, recherche et rédaction au quotidien. |
+| [Qwen 3.8 **27B**](https://huggingface.co/unsloth/Qwen3.8-27B-GGUF) | **16,56 Go** | Analyse et code sur un PC avec davantage de mémoire. |
+
+L’installateur tient compte de la mémoire disponible, de la place sur le disque et des fichiers déjà présents. **Seul le modèle choisi est téléchargé.** Les tailles indiquées correspondent aux poids du modèle. L’application, le moteur et les fichiers temporaires demandent de la place en plus.
+
+<p align="center">
+  <a href="images/installer-modeles.png"><img src="images/installer-modeles.png" width="49%" alt="Choix entre les trois modèles et estimation du transfert"></a>
+  <a href="images/installer-maintenance.png"><img src="images/installer-maintenance.png" width="49%" alt="Mise à jour de la version 0.2.0 vers la 0.4.0, désinstallation ou fermeture"></a>
+  <br><sub>Exemples sur une configuration de démonstration. Clique sur une capture pour l’agrandir.</sub>
+</p>
+
+<a name="installation"></a>
+
+## Installation et mise à jour
+
+1. Télécharge [**IssouInstallV0.4.0.exe**](https://github.com/Donj63000/IssouAI/releases/download/v0.4.0-beta/IssouInstallV0.4.0.exe). Ferme Issou.AI si une session est ouverte.
+2. À la première installation, choisis le modèle, le dossier et le raccourci. Clique sur **Installer et ouvrir**. Si WebView2 manque, Windows peut demander un accord avant d’afficher les choix.
+3. Issou vérifie le téléchargement et teste trois réponses avant d’ouvrir le chat. Si le transfert est interrompu, rouvre l’installateur avec le même dossier et le même modèle.
+
+**Issou.AI est déjà installé ?** Ouvre le dernier installateur. Il compare la version installée à celle qu’il contient. **Mettre à jour** apparaît uniquement quand une version plus récente est disponible dans ce fichier. Tu peux conserver ton modèle, en sélectionner un autre, **désinstaller** ou **quitter**. Le retrait des modèles demande une confirmation distincte. Tes conversations et tes projets restent sur le PC.
+
+Dans une installation standard, **Paramètres → Général → Modèle local** permet d’ajouter un autre modèle plus tard. Chaque modèle a ses réglages et un seul est chargé à la fois.
 
 <details>
-<summary>Vérifier le téléchargement avec PowerShell</summary>
+<summary><strong>Quand utiliser l’EXE seul ?</strong></summary>
 
-Dans le dossier du fichier téléchargé, exécute cette commande et compare le résultat à l’empreinte ci-dessous.
-
-```powershell
-(Get-FileHash -LiteralPath .\IssouInstallV0.2.0.exe -Algorithm SHA256).Hash
-```
-
-`162f8e9c609809c126257f61d7710b681af3249dd60fc406bba76d52c9b04e6f`
+L’[application seule](https://github.com/Donj63000/IssouAI/releases/download/v0.4.0-beta/IssouAI-v0.4.0-beta.exe) s’adresse aux utilisateurs qui disposent déjà du moteur llama.cpp b13605 pour Windows Vulkan, de WebView2 et des poids compatibles. Place les dossiers <code>moteur</code> et <code>modeles</code> à côté de l’EXE. Pour une première installation, les outils Dev ou la mise à jour d’une installation gérée par Windows, utilise l’installateur.
 
 </details>
 
-## Trois modes pour travailler
+<details>
+<summary><strong>Vérifier le téléchargement sous Windows</strong></summary>
 
-| Mode | Exemple de demande |
-| --- | --- |
-| Chat et recherches | « Explique-moi comment fonctionne un moteur de rendu, avec un exemple. » |
-| Working | « Compare deux moteurs de rendu, cite tes sources et crée un tableau dans un PDF. » |
-| Dev | « Crée un convertisseur de températures en Python avec une fenêtre et des tests unitaires. » |
+Ces exécutables ne sont pas signés. Windows peut indiquer un éditeur inconnu. Dans le dossier de téléchargement, exécute la commande correspondant au fichier et compare son résultat aux [empreintes SHA-256 publiées](https://github.com/Donj63000/IssouAI/releases/download/v0.4.0-beta/SHA256SUMS.txt).
 
-Le raisonnement peut être ajusté pour chaque demande. En Working et Dev, les rôles se relaient sur un modèle commun. Les instructions et les profils de génération sont personnalisables dans **Paramètres**.
+```powershell
+Get-FileHash -Algorithm SHA256 -LiteralPath '.\IssouInstallV0.4.0.exe'
+Get-FileHash -Algorithm SHA256 -LiteralPath '.\IssouAI-v0.4.0-beta.exe'
+```
 
-## Confidentialité et accès
+</details>
 
-Les conversations sont conservées sur le PC. Si la recherche Web est active, des termes de recherche sont transmis à un service externe. Désactive **Web** pour des échanges hors ligne. En Dev, commence avec les droits du projet et conserve une sauvegarde avant de laisser l’assistant modifier tes fichiers.
+## Trois façons de travailler
 
-[Notes de version](https://github.com/Donj63000/IssouAI/releases/tag/v0.2.0-beta) · [Composants et licences](Composants.txt) · [Toutes les versions](https://github.com/Donj63000/IssouAI/releases)
+<a href="images/accueil.png"><img src="images/accueil.png" width="100%" alt="Accueil du chat avec la sphère lumineuse centrée et les options Web et Raisonnement"></a>
+
+| | À essayer dans Issou.AI |
+| :--- | :--- |
+| **Chat et recherches** | « Aide-moi à comprendre la différence entre la RAM et la mémoire vidéo. Donne-moi un exemple avec mon PC. » |
+| **Working** | « Compare deux moteurs de rendu, cite tes sources et crée une synthèse en PDF. » |
+| **Dev** | « Ouvre mon projet, trouve pourquoi le calcul est faux et ajoute un test de non-régression. » |
+
+[Voir les trois modes en vidéo](https://github.com/Donj63000/IssouAI/releases/download/v0.4.0-beta/IssouAI-apercu.mp4) · Capture de l’interface avec une conversation simulée.
+
+La sphère lumineuse reste au centre de l’écran. Son intensité suit l’activité du chat. Dans **Paramètres → Général**, tu peux désactiver les animations ou suivre les préférences de Windows.
+
+**Mémoire permanente** te laisse organiser des fiches de texte et choisir les dossiers accessibles. **Répondre** permet de demander une réponse pendant la réflexion en cours. Dans **Dev**, vérifie les droits du projet et les changements proposés avant de les appliquer.
+
+## Ce qui reste sur ton PC
+
+Le calcul du modèle, l’historique et les fiches de mémoire sont locaux. **Web est activé par défaut.** Les recherches transmettent des termes à Exa et les sites consultés voient ton adresse réseau. Pour un échange confidentiel, coupe **Web** avant d’envoyer ton message. L’installation et les téléchargements d’outils requièrent une connexion.
+
+Cette version reste une bêta. Les performances dépendent du matériel et de la taille du contexte. Vérifie les informations importantes et sauvegarde tes projets avant toute modification.
+
+<p align="center">
+  <img src="images/panda.png" width="54" alt=""><br>
+  <strong>Issou.AI　·　Donj Dev</strong><br>
+  <a href="https://github.com/Donj63000/IssouAI/releases">Toutes les versions</a> ·
+  <a href="Composants.txt">Composants et licences</a> ·
+  <a href="https://github.com/Donj63000/IssouAI/issues">Signaler un problème</a>
+</p>
