@@ -1,0 +1,13 @@
+{
+ "FileVersion":3,
+ "EngineAssociation":"5.9",
+ "Category":"Tests locaux",
+ "Description":"Scène vierge de qualification Issou.AI",
+ "Plugins":[
+  {"Name":"PythonScriptPlugin","Enabled":true},
+  {"Name":"EditorScriptingUtilities","Enabled":true},
+  {"Name":"GLTFExporter","Enabled":true},
+  {"Name":"Interchange","Enabled":true},
+  {"Name":"InterchangeEditor","Enabled":true}
+ ]
+}

@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="fr"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Installer Issou.AI</title>
+<link rel="stylesheet" href="/common.css"><link rel="stylesheet" href="/installer.css">
+<script src="/common.js" defer></script><script src="/installer.js" defer></script><script src="/diagnostic.js" defer></script>
+</head>
+<body>
+<main id="adventure" data-scene="1">
+ <div id="view"><img id="scene" src="/scene1.jpg" alt="" draggable="false"><canvas aria-hidden="true"></canvas></div>
+ <header data-drag>
+   <div class="brand"><img draggable="false" alt="" src="/panda.png"><span>Issou.AI</span><small id="edition"></small></div>
+   <button id="motion" type="button" class="icon-btn" title="Mettre les animations en pause" aria-label="Mettre les animations en pause" aria-controls="adventure"></button>
+ </header>
+ <section class="story" data-drag>
+   <h1><span id="lineA">Salut, moi</span><em id="lineB">c’est Issou.</em></h1>
+   <p id="subtitle">Ton assistant IA local. J’ai pris le strict nécessaire.</p>
+ </section>
+ <div id="deck" aria-live="polite">
+   <div class="welcome" id="start">
+      <div class="welcome-text"><strong id="intro">Une petite virée jusqu’au labo ?</strong>
+      <span id="subintro">Je vérifie ton PC avant de défaire mon sac.</span></div>
+      <button class="primary" id="inspect">C’est parti <span data-icon="arrow"></span></button>
+   </div>
+   <div id="maintenance" hidden>
+      <div class="welcome-text">
+        <strong id="versions"></strong>
+        <span id="location" data-icon="folder"><span></span></span>
+      </div>
+      <div class="buttons">
+        <button id="remove" class="secondary">Désinstaller…</button>
+        <button id="quit" class="secondary">Quitter</button>
+        <button id="update" class="primary" hidden>Mettre à jour <span data-icon="arrow"></span></button>
+      </div>
+   </div>
+   <div id="review" hidden>
+      <div class="machine-row">
+        <div class="spec" id="machine"></div>
+        <button id="checkVoice" type="button" aria-haspopup="dialog" aria-controls="voiceInfo">Voix locale</button>
+      </div>
+      <div id="models" role="radiogroup" aria-label="Modèle à installer" aria-describedby="need"></div>
+      <div class="checkrow">
+        <div class="settings">
+          <div id="need"></div>
+          <div class="lastrow">
+            <button id="folder" data-icon="folder"><span></span></button>
+            <label><input id="shortcut" type="checkbox" checked> Raccourci sur le bureau</label>
+          </div>
+        </div>
+        <div class="buttons">
+          <button id="back" class="secondary" hidden>Retour</button>
+          <button id="install" class="primary">Installer Issou.AI <span data-icon="arrow"></span></button>
+        </div>
+      </div>
+   </div>
+   <div id="progress" hidden>
+      <div class="readout"><h2 id="task"></h2><strong id="percent"></strong></div>
+      <div id="rail" role="progressbar" aria-label="Progression" aria-valuemin="0" aria-valuemax="100"><div></div></div>
+      <div class="bottom"><span id="metric"></span><button id="pause" class="outlined" data-icon="pause">Pause</button></div>
+   </div>
+   <div id="finish" class="welcome" hidden>
+      <div class="welcome-text"><strong id="outcome"></strong><span id="details"></span><button id="report">Voir le diagnostic</button></div>
+      <button class="primary" id="launch">Terminer <span data-icon="bolt"></span></button>
+   </div>
+   <div id="issue" hidden>
+      <div class="welcome-text"><strong id="cause"></strong><span id="why"></span></div>
+      <div class="buttons"><button class="secondary" id="options">Options</button><button class="primary" id="resume" data-icon="play">Reprendre</button></div>
+   </div>
+ </div>
+</main>
+<dialog id="voiceInfo" aria-labelledby="voiceHeading">
+ <h2 id="voiceHeading">Voix française du Planning</h2>
+ <p>La voix est facultative. Issou utilise les composants de bureau de Windows sans téléchargement supplémentaire dans l’installateur.</p>
+ <div role="status" aria-live="polite">
+  <p id="voiceInput"></p>
+  <p id="voiceOutput"></p>
+  <p id="voiceHelp"></p>
+ </div>
+ <p>Ce contrôle ne teste ni le micro ni les haut-parleurs. Le clavier reste toujours utilisable.</p>
+ <form method="dialog" class="actions">
+   <button id="refreshVoice" type="button" class="secondary">Revérifier</button>
+   <button class="primary">Fermer</button>
+ </form>
+</dialog>
+</body></html>

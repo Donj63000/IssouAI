@@ -1,0 +1,9 @@
+# Conserver les mêmes octets pour les ressources et les scripts embarqués.
+* text=auto eol=lf
+*.ico binary
+*.jpg binary
+*.png binary
+*.mp4 binary
+*.glb binary
+*.pdf binary
+*.zip binary

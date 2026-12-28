@@ -1,0 +1,43 @@
+# Sorties de compilation et installations locales
+target/
+/dist/
+/local/
+*.exe
+*.dll
+*.pdb
+*.part
+*.gguf
+*.safetensors
+
+# Profil de développement, outils et caches
+/resources/developpement.txt
+.idea/
+.vscode/
+.vs/
+__pycache__/
+*.py[cod]
+.venv/
+node_modules/
+.DS_Store
+Thumbs.db
+
+# Données de session et identifiants
+.env
+.env.*
+!.env.example
+*.key
+*.pfx
+*.pem
+*.sqlite*
+*.db
+*.log
+
+# Comptes rendus du poste avec chemins de test et liens de travail privés
+/QUALIFICATION.md
+/QUALIFICATION-0.1.0.md
+/docs/validation-beta-0.2.0.md
+/docs/resultats-0.3.0.md
+/docs/validation-0.3.0.md
+/docs/diagnostic-*.json
+/docs/controle-*.json
+/docs/mesure-*.json

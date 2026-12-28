@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="248" height="62" viewBox="0 0 248 62" role="img" aria-labelledby="titre">
+  <title id="titre">Télécharger l’application seule. Moteur et modèle requis.</title>
+  <rect x="1" y="1" width="246" height="60" rx="14" fill="#211e22" stroke="#7b6860"/>
+  <g transform="translate(21 18)" fill="none" stroke="#ffd394" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><rect x="1" y="3" width="25" height="20" rx="3"/><path d="M1 9h25m-21-3h1m3 0h1"/></g>
+  <g font-family="Segoe UI,Arial,sans-serif"><text x="62" y="28" font-size="18" font-weight="700" fill="#fff5e0">Application seule</text><text x="62" y="46" font-size="13" fill="#e0caba">EXE sans moteur ni modèle</text></g>
+</svg>

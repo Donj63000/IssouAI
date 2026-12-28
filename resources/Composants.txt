@@ -1,0 +1,38 @@
+Issou.AI • Donj Dev
+Édition Windows x64, assistant local. Les licences et notices de chaque composant restent applicables.
+
+Modèles hors du paquet
+Qwen Team / Alibaba, quantification GGUF Unsloth, licence Apache 2.0.
+https://huggingface.co/unsloth/Qwen3.8-27B-GGUF/tree/acb953b129cc8c4f412388eef58489503e5eabe8
+https://huggingface.co/unsloth/Qwen3.5-9B-GGUF/tree/3885219b6810b007914f3a7950a8d1b469d598a5
+https://huggingface.co/unsloth/Qwen3.5-4B-GGUF/tree/e87f176479d0855a907a41277aca2f8ee7a09523
+Qwen-Apache-2.0.txt contient le texte de la licence. Aucun poids n’est redistribué dans le programme.
+
+Moteur distribué
+llama.cpp b13605, version Windows Vulkan x64. Voir llama.cpp-MIT.txt et LLVM-OpenMP.txt.
+https://github.com/ggml-org/llama.cpp/releases/tag/b13605
+Pilote Vulkan du constructeur de la carte requis pour l’accélération graphique.
+
+Interpréteur privé
+CPython 3.14.11 x64. Archive officielle inchangée de la Python Software Foundation, avec les mentions des bibliothèques incluses.
+https://www.python.org/ftp/python/3.14.11/python-3.14.11-amd64.zip
+Python-3.14.11.txt et notices de la distribution. Les paquets PyPI facultatifs choisis par l’utilisateur ont leurs licences propres.
+
+Composants Microsoft
+Bibliothèques Microsoft Visual C++ x64 14.44.35211.0 provenant du répertoire redistribuable de Visual Studio 2022.
+https://learn.microsoft.com/visualstudio/releases/2022/redistribution
+WebView2 utilise le moteur Microsoft Edge Runtime installé sur la machine. Si absent, l’amorceur Evergreen peut être téléchargé depuis Microsoft avec accord.
+https://developer.microsoft.com/microsoft-edge/webview2/
+Les conditions Microsoft s’appliquent aux composants distribuables et au moteur.
+
+Logiciel et illustrations
+Code de l’application et des connecteurs développé pour Donj Dev. Les logiciels Blender et Unreal Engine ne sont pas inclus.
+Illustrations du panda et décors créés avec l'outil de génération d'images d'OpenAI à partir des références fournies pour ce projet.
+Les dépendances Rust, leurs licences et les liens vers leurs sources sont détaillés dans Dependances-Cargo.txt.
+
+Recherche Web facultative
+Service public Exa MCP en accès gratuit soumis à quotas, aux conditions d’Exa et aux droits des éditeurs des sites consultés.
+https://exa.ai/docs/get-started/exa-mcp
+https://exa.ai/terms
+https://exa.ai/privacy
+Les mots transmis et l’adresse réseau sont visibles du service. Les pages sont consultées en HTTPS depuis ce PC. Aucun compte n’est inclus.

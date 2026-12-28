@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="fr"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Issou.AI</title>
+<link rel="stylesheet" href="/common.css"><link rel="stylesheet" href="/chat.css">
+<link rel="stylesheet" href="/dev.css">
+<link rel="stylesheet" href="/memory.css">
+<link rel="stylesheet" href="/gm.css">
+<link rel="stylesheet" href="/planning.css"><link rel="stylesheet" href="/planning-forms.css">
+<script src="/common.js" defer></script>
+<script src="/fusion.js" defer></script><script src="/activity.js" defer></script>
+<script src="/dev.js" defer></script>
+<script src="/memory.js" defer></script>
+<script src="/preferences.js" defer></script>
+<script src="/gm.js" defer></script>
+<script src="/energy.js" defer></script>
+<script src="/planning-forms.js" defer></script><script src="/planning.js" defer></script>
+<script src="/chat.js" defer></script><script src="/diagnostic.js" defer></script>
+</head>
+<body data-mode="chat" class="home">
+<div id="app">
+<canvas id="energy" width="640" height="640" aria-hidden="true"></canvas>
+<aside id="sidebar">
+ <div class="side-head" data-drag>
+   <div class="brand"><img draggable="false" alt="" src="/panda.png"><span>Issou.AI</span></div>
+   <button id="collapse" class="icon-btn" title="Replier le volet" aria-label="Replier le volet" data-icon="panel"></button>
+ </div>
+ <nav>
+   <button id="fresh" class="row new" title="Nouveau chat · Ctrl + N" data-icon="plus"><span>Nouveau chat</span></button>
+   <button id="search" class="row" data-icon="search" title="Rechercher · Ctrl + K"><span>Rechercher</span></button>
+   <button id="planOpen" class="row" data-icon="calendar" title="Ouvrir mon planning"><span>Planning</span></button>
+ </nav>
+ <div id="recent" class="recent"><h3>Récents</h3><div id="threads"></div></div>
+ <div class="side-bottom">
+   <button id="running" class="row" hidden data-icon="spinner" title="Mission en cours"><span>Mission en cours</span></button>
+   <button id="gmOpen" class="row" hidden data-icon="sliders" aria-haspopup="dialog" title="Administration · Commandes GM avec Ctrl + Maj + P"><span>Mode GM</span></button>
+   <button id="settings" class="row" data-icon="gear" title="Paramètres"><span>Paramètres</span></button>
+ </div>
+</aside>
+<main>
+ <div id="hero" aria-hidden="true"><img src="/chat.jpg" alt="" draggable="false"><canvas></canvas></div>
+ <header id="top" data-drag>
+   <button id="expand" class="icon-btn" title="Afficher le volet" data-icon="expand" aria-label="Afficher le volet"></button>
+   <button id="model" title="Choisir le modèle local"><i></i><span>Issou.AI</span><span data-icon="down"></span></button>
+   <div id="headerMode"></div>
+   <button id="workspaceToggle" data-icon="folder" aria-controls="workspace" aria-expanded="false" aria-label="Projet et code" title="Projet et code" hidden><span>Projet et code</span></button>
+ </header>
+ <section id="chat" class="selectable" aria-label="Conversation"><div id="messages"></div></section>
+ <div id="composerArea">
+   <h1 id="welcome">On fait quoi aujourd’hui ?</h1>
+   <div id="modes" role="group" aria-label="Mode de travail">
+     <button data-mode="chat" data-icon="chat" aria-pressed="true" title="Discussion et recherche web"><span>Chat et recherches</span></button>
+     <button data-mode="work" data-icon="case" aria-pressed="false" title="Mission autonome et documents"><span>Working</span></button>
+     <button data-mode="dev" data-icon="code" aria-pressed="false" title="Développement Python et création 3D"><span>Dev</span></button>
+     <button data-mode="planning" data-icon="calendar" aria-pressed="false" title="Agenda, tâches et rappels locaux"><span>Planning</span></button>
+   </div>
+   <div id="box">
+     <div id="tags"></div>
+     <textarea id="input" rows="1" autocomplete="off" spellcheck="true" maxlength="131072" placeholder="Écris à Issou…" aria-label="Message pour Issou"></textarea>
+     <div class="tools">
+       <button class="tool add" id="more" aria-label="Joindre un fichier et autres outils" title="Fichier texte et outils" data-icon="plus"></button>
+       <i class="sep"></i>
+       <button class="tool" id="web" data-icon="globe" title="Recherche automatique de termes publics avec Exa" aria-pressed="true"><span>Web</span></button>
+       <i class="sep"></i>
+       <button class="tool" id="thinking" title="Activer le raisonnement local" data-icon="brain" aria-pressed="false">
+         <span class="thinking-title">Raisonnement</span>
+         <small class="thinking-route" hidden><span data-icon="team"></span><b>Direct</b></small>
+       </button>
+       <button class="tool extra" id="exports" title="Documents à fournir" data-icon="file" hidden><span>Documents</span></button>
+       <button class="tool extra" id="links" title="Blender et Unreal Editor" data-icon="cube" hidden><span>3D</span></button>
+       <div class="space"></div>
+       <button class="tool" id="memoryScope" title="Mémoire permanente" aria-label="Mémoire permanente" aria-haspopup="dialog" data-icon="notebook"><span>Mémoire</span></button>
+       <button class="tool" id="attach" title="Joindre un texte ou du code" aria-label="Joindre un fichier" data-icon="clip"></button>
+       <button id="go" title="Envoyer · Entrée" aria-label="Envoyer" data-icon="send"></button>
+     </div>
+   </div>
+   <div id="taskbar" hidden><span></span><button>Afficher</button></div>
+   <button id="devHint" data-icon="folder" hidden>Ouvrir ou créer un projet multi-langages · Sans dossier, Issou crée une archive Python.</button>
+ </div>
+ <button id="scroll" class="icon-btn" data-icon="down" aria-label="Revenir à la fin" hidden></button>
+</main>
+<div id="devSplit" role="separator" aria-controls="workspace" aria-orientation="vertical" aria-label="Largeur du projet" tabindex="0" hidden></div>
+<aside id="workspace" aria-label="Projet et code" hidden>
+ <header class="dev-head" data-drag>
+   <button id="devBack" data-icon="left" title="Revenir à la conversation" aria-label="Revenir à la conversation"><span>Conversation</span></button>
+   <button id="devProject" data-icon="folder" aria-haspopup="true"><strong class="ellipsis">Projet</strong><i data-icon="down"></i></button>
+   <button id="devHide" class="icon-btn" data-icon="right" title="Replier le projet" aria-label="Replier le projet"></button>
+ </header>
+ <div id="devWelcome">
+   <div class="dev-emblem" data-icon="code"></div>
+   <h2>Un projet pour Issou</h2>
+   <p>Crée un espace de travail ou choisis un dossier sur ce PC. Tu peux y écrire du code et suivre chaque modification depuis ce fil.</p>
+   <div><button id="devOpen" class="primary" data-icon="folder">Ouvrir un dossier</button>
+   <button id="devNew" class="secondary" data-icon="plus">Nouveau projet</button></div>
+   <small data-icon="shield">L’accès initial se limite au dossier choisi.</small>
+ </div>
+ <section id="devDesk" hidden>
+   <div class="dev-bar">
+     <button id="devExplore" class="icon-btn" data-icon="expand" aria-label="Explorateur" title="Explorateur" aria-controls="devExplorer"></button>
+     <button class="dev-choice" data-view="code">Code</button>
+     <button class="dev-choice" data-view="patch">Correctif</button>
+     <button id="devAccess" data-icon="shield"><span class="ellipsis"></span></button>
+     <button id="devSave" class="icon-btn" data-icon="save" aria-label="Enregistrer" title="Enregistrer · Ctrl + S" disabled></button>
+   </div>
+   <div id="devBody">
+     <section id="devExplorer" aria-label="Explorateur">
+       <div class="dev-row"><b>Explorateur</b>
+        <button id="devCreate" class="icon-btn" data-icon="plus" title="Nouveau fichier" aria-label="Nouveau fichier"></button>
+        <button id="devRefresh" class="icon-btn" data-icon="retry" title="Actualiser le projet" aria-label="Actualiser le projet"></button>
+       </div>
+       <input id="devFilter" type="search" autocomplete="off" placeholder="Filtrer les fichiers" aria-label="Filtrer les chemins chargés">
+       <nav id="devTree" aria-label="Fichiers et dossiers"></nav>
+     </section>
+     <section id="devEditor" aria-label="Éditeur">
+       <nav id="devTabs" aria-label="Fichiers ouverts"></nav>
+       <div id="devCrumbs">
+         <span id="devPath" class="ellipsis"></span>
+         <button id="devRevert" class="icon-btn" data-icon="retry" aria-label="Relire le fichier sur disque" title="Relire le fichier sur disque"></button>
+         <button id="devSearch" class="icon-btn" data-icon="search" aria-label="Chercher dans le fichier" title="Chercher dans le fichier · Ctrl + F"></button>
+       </div>
+       <div id="devSearchBar" hidden>
+         <input id="devFind" aria-label="Chercher dans ce fichier" placeholder="Chercher…" autocomplete="off" spellcheck="false">
+         <span id="devMatches" role="status"></span>
+         <button id="devPrev" class="icon-btn" data-icon="up" aria-label="Précédent" title="Précédent"></button>
+         <button id="devNext" class="icon-btn" data-icon="down" aria-label="Suivant" title="Suivant"></button>
+         <button id="devEndSearch" class="icon-btn" data-icon="close" aria-label="Fermer la recherche" title="Fermer · Échap"></button>
+       </div>
+       <div id="devBlank"></div>
+       <div id="devCode" hidden>
+         <pre id="devLines" aria-hidden="true"></pre>
+         <div><pre id="devHighlight" aria-hidden="true"></pre>
+         <textarea id="devSource" wrap="off" spellcheck="false" autocomplete="off" autocapitalize="off" aria-label="Code source"></textarea></div>
+       </div>
+       <pre id="devPatch" class="selectable" aria-label="Aperçu du correctif" tabindex="0" hidden></pre>
+     </section>
+   </div>
+   <section id="devBottom" aria-label="Activité du projet">
+     <div class="dev-bar">
+       <button class="dev-choice" data-pane="checks">Contrôles</button>
+       <button class="dev-choice" data-pane="terminal">Terminal</button>
+       <button class="dev-choice" data-pane="agents">Activité</button>
+       <button id="devFold" class="icon-btn" data-icon="down" aria-label="Réduire le volet inférieur" title="Réduire le volet inférieur"></button>
+     </div>
+     <div id="devChecks" class="selectable"></div>
+     <div id="devAgents" class="selectable" hidden></div>
+     <div id="devTerminal" hidden>
+       <pre id="devConsole" class="selectable" tabindex="0" aria-label="Sortie du terminal"></pre>
+       <div class="dev-command">
+         <span aria-hidden="true">❯</span>
+         <input id="devCommand" spellcheck="false" autocomplete="off" aria-label="Commande du terminal">
+         <button id="devRun" class="icon-btn" data-icon="play" title="Lancer · Entrée" aria-label="Lancer la commande"></button>
+         <button id="devStop" class="icon-btn" data-icon="stop" title="Arrêter la commande" aria-label="Arrêter la commande" disabled></button>
+       </div>
+     </div>
+   </section>
+   <footer><span id="devState" role="status" class="ellipsis"></span><span id="devPosition"></span><span id="devFormat"></span></footer>
+ </section>
+</aside>
+</div>
+<div id="popup" hidden></div>
+<dialog id="gmDialog" aria-labelledby="gmTitle">
+ <header data-drag>
+   <span class="gm-mark" data-icon="sliders"></span><strong>Issou<span>.AI</span></strong>
+   <span id="gmTitle">Mode GM</span>
+   <button id="gmFind" class="secondary" data-icon="search" aria-label="Commandes GM" title="Commandes GM · Ctrl + Maj + P"><span>Commandes</span><kbd>Ctrl Maj P</kbd></button>
+   <button id="gmClose" data-icon="left" aria-label="Retour au chat" title="Retour au chat · Échap"><span>Retour au chat</span></button>
+ </header>
+ <div class="gm-work">
+  <nav id="gmNav" aria-label="Administration"></nav>
+  <section id="gmContent" class="selectable" tabindex="-1" aria-label="Panneau d’administration"></section>
+ </div>
+ <footer>
+  <span id="gmStatus" role="status" aria-live="polite"></span>
+  <button id="gmStop" class="secondary" hidden data-icon="stop">Arrêter l’essai</button>
+  <button id="gmReview" class="primary" data-icon="check" hidden>Voir les changements</button>
+ </footer>
+</dialog>
+<dialog id="gmPalette" aria-labelledby="gmCommands">
+ <header><h2 id="gmCommands">Commandes GM</h2><button class="icon-btn" data-icon="close" aria-label="Fermer les commandes"></button></header>
+ <input id="gmSearch" type="search" autocomplete="off" placeholder="Modèle, lenteur, mémoire…" aria-label="Chercher une commande" aria-controls="gmResults">
+ <div id="gmResults"></div>
+ <small>↑ ↓ Choisir · Entrée Ouvrir · Échap Fermer</small>
+</dialog>
+<dialog id="gmConfirm" aria-labelledby="gmQuestion">
+ <header><h2 id="gmQuestion"></h2><button class="icon-btn" data-icon="close" aria-label="Annuler"></button></header>
+ <div class="gm-detail"></div>
+ <div class="actions"><button class="secondary">Annuler</button><button class="primary"></button></div>
+</dialog>
+<dialog id="memoryDialog" aria-labelledby="memoryTitle">
+ <header>
+   <h2 id="memoryTitle" data-icon="notebook">Mémoire permanente</h2>
+   <button id="memoryClose" class="icon-btn" data-icon="close" aria-label="Fermer la mémoire" title="Fermer"></button>
+ </header>
+ <div id="memoryProgress" hidden>
+   <label id="memoryIndexLabel" for="memoryIndexBar"></label>
+   <progress id="memoryIndexBar" max="1" value="0"></progress>
+   <button id="memoryIndexToggle" class="secondary" aria-describedby="memoryIndexHint">Suspendre</button>
+   <small id="memoryIndexHint" hidden>Une recherche ou un nouveau message peut terminer la mise à jour des fiches nécessaires.</small>
+ </div>
+ <div id="memoryContent"></div>
+ <footer><span id="memoryStatus" role="status" aria-live="polite"></span><button id="memoryStop" class="secondary" hidden>Annuler l’import</button></footer>
+</dialog>
+<dialog id="memoryAction" aria-labelledby="memoryActionTitle">
+ <header><h2 id="memoryActionTitle"></h2><button class="icon-btn" data-icon="close" aria-label="Annuler"></button></header>
+ <div></div>
+</dialog>
+<section id="planner" hidden aria-label="Planning local">
+ <header class="pl-top" data-drag>
+  <button id="plBack" data-icon="left">Retour</button>
+  <b><img alt="" src="/panda.png" draggable="false">Planning</b>
+  <span class="pl-offline">Sur ce PC</span>
+  <div class="pl-tools">
+   <button id="plFind" data-icon="search" title="Rechercher dans l’agenda" aria-label="Rechercher"></button>
+   <button id="plHistory" data-icon="history" title="Historique et annulation" aria-label="Historique"></button>
+   <button id="plBell" data-icon="bell" title="Centre de notifications" aria-label="Rappels"><span></span></button>
+   <button id="plSettings" data-icon="gear" title="Préférences du planning" aria-label="Préférences du planning"></button>
+   <button id="plToggle" data-icon="chat" aria-expanded="true">Conversation</button>
+  </div>
+ </header>
+ <div class="pl-content">
+  <section class="pl-calendar" aria-label="Agenda">
+   <header class="pl-actions">
+    <div class="pl-nav"><button id="plPrev" data-icon="left" aria-label="Précédent"></button>
+     <input id="plDate" type="date" aria-label="Date du planning" min="0002-01-01" max="9997-12-31">
+     <button id="plNext" data-icon="right" aria-label="Suivant"></button><button id="plToday">Aujourd’hui</button></div>
+    <button id="plAdd" data-icon="plus" class="pl-gold"><span>Ajouter</span></button>
+   </header>
+   <div class="pl-head"><div><h1 id="plTitle"></h1><span id="plCaption"></span></div>
+    <nav id="plViews" aria-label="Affichage"><button data-view="day">Jour</button><button data-view="week">Semaine</button><button data-view="tasks">À placer</button></nav>
+   </div>
+   <div id="plBody" class="selectable"></div>
+   <footer class="pl-foot"><span id="plInfo" role="status"></span><button id="plPlan" data-icon="calendar">Organiser la semaine</button></footer>
+  </section>
+  <div id="plDivider" role="separator" aria-label="Largeur de la conversation" aria-orientation="vertical" tabindex="0"></div>
+  <section class="pl-side" aria-label="Conversation privée du planning">
+   <header><span class="pl-orb"></span><select id="plThreads" aria-label="Conversations du planning"></select>
+    <button id="plNew" data-icon="plus" aria-label="Nouvelle conversation" title="Nouvelle conversation"></button>
+    <button id="plDrop" data-icon="trash" aria-label="Supprimer ce fil" title="Supprimer ce fil"></button></header>
+   <div id="plMessages" class="selectable" role="log"></div>
+   <section id="plCompose">
+    <div id="plReply" hidden></div>
+    <textarea id="plInput" rows="2" placeholder="Organise ma journée…" aria-label="Message pour Issou" maxlength="3500"></textarea>
+    <div><button id="plMic" data-icon="mic" aria-label="Microphone" title="Démarrer une conversation vocale"></button>
+     <small id="plStatus" role="status"></small><button id="plSend" class="pl-gold" data-icon="send" aria-label="Envoyer"></button></div>
+   </section>
+  </section>
+ </div>
+</section>
+<div id="plAlerts" aria-live="polite"></div>
+<dialog id="plDialog"><header><h2></h2><button class="icon-btn" data-icon="close" aria-label="Fermer"></button></header><div></div></dialog>
+<dialog id="modal"><header><h2></h2><button class="icon-btn" data-icon="close" aria-label="Fermer"></button></header><div class="inside"></div></dialog>
+<dialog id="permit"><h2></h2><p></p><div id="proposal"></div><div class="actions">
+  <button id="halt" class="secondary" hidden>Arrêter la mission</button>
+  <button id="deny" class="secondary">Refuser</button><button id="accept" class="primary">Autoriser</button>
+</div></dialog>
+</body></html>

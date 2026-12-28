@@ -1,0 +1,114 @@
+dialog.planning-form{
+ --pf-pad:clamp(14px,3vw,24px);
+ width:680px;
+ padding:0;
+ overflow:hidden;
+ background:#1b1a1e;
+ border:1px solid #ffffff24;
+ color:#faf4eb;
+ font-size:15px;
+}
+.planning-form form{
+ display:flex;
+ flex-direction:column;
+ max-height:calc(88dvh - 2px);
+}
+.pf-head,.pf-foot,.pf-ask{
+ display:flex;
+ flex-shrink:0;
+ gap:10px;
+ align-items:center;
+ padding:14px var(--pf-pad);
+}
+.pf-head{justify-content:space-between;border-bottom:1px solid var(--line)}
+.pf-head h2{font-size:clamp(18px,4vw,23px)}
+.pf-foot,.pf-ask{
+ flex-wrap:wrap;
+ justify-content:flex-end;
+ border-top:1px solid var(--line);
+ background:#201e22;
+}
+.pf-foot .pf-delete{margin-right:auto}
+.pf-delete.secondary{color:#ffb6ab;background:#f67e6a10;border-color:#f67e6a33}
+.pf-delete.secondary:hover{background:#f67e6a24}
+.planning-form button:not(.icon-btn){white-space:normal;line-height:1.35}
+.planning-form .primary{background:#ffbd63;color:#21150c}
+.pf-ask p,.pf-error{
+ margin:0;
+ flex-basis:100%;
+ max-height:22dvh;
+ overflow:auto;
+ overflow-wrap:anywhere;
+ color:#ffc0b8;
+}
+.pf-error{padding:10px var(--pf-pad);background:#401f2660;flex:0 0 auto}
+.pf-error:empty{display:none}
+.pf-body,.pf-box,.pf-list{display:flex;flex-direction:column;gap:14px;min-width:0}
+.pf-body{overflow:auto;overscroll-behavior:contain;padding:18px var(--pf-pad)}
+.pf-body [inert],.pf-body[inert]{opacity:.55}
+.pf-grid{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));
+ gap:12px;
+ align-items:end;
+ min-width:0;
+}
+.pf-grid>.secondary{justify-self:end}
+.pf-field{
+ min-width:0;
+ display:flex;
+ flex-direction:column;
+ gap:5px;
+ color:#dfdbe1;
+ font-size:14px;
+}
+.planning-form .pf-field input,.planning-form .pf-field select,.planning-form .pf-field textarea{
+ min-width:0;
+ width:100%;
+ min-height:40px;
+ max-width:100%;
+ font-size:15px;
+ color:#faf4eb;
+ padding:8px 11px;
+ border:1px solid #ffffff20;
+ border-radius:10px;
+ background:#100f12;
+}
+.pf-field textarea{resize:vertical;max-height:38dvh}
+.planning-form .pf-field input[type=range]{accent-color:#ffbd63;background:none;border:0;padding:0}
+.pf-field :disabled{opacity:.55}
+.pf-tick{display:flex;align-items:center;gap:9px;font-size:14px;cursor:pointer}
+.pf-tick:has(:disabled){opacity:.6;cursor:default}
+.planning-form .pf-tick input{margin:0;flex-shrink:0;cursor:inherit;accent-color:#ffbd63}
+.pf-days{display:flex;flex-wrap:wrap;gap:10px 18px}
+.pf-days .pf-tick{gap:6px}
+.pf-box{
+ margin:2px 0 0;
+ padding:10px 14px 14px;
+ border:1px solid #ffffff22;
+ border-radius:14px;
+ gap:10px;
+}
+.pf-box legend{padding:0 6px;font-size:15px;color:#ffca81;font-weight:600}
+.pf-box>button{align-self:flex-start;padding:8px 12px;font-size:14px}
+.pf-hint{font-size:13px;overflow-wrap:anywhere;color:#b9b4bd}
+.pf-hint.pf-past{color:#ffd090}
+.pf-list:empty{display:none}
+.pf-reminder{
+ display:grid;
+ grid-template-columns:minmax(0,1fr) 34px;
+ align-items:end;
+ gap:8px;
+ padding-bottom:12px;
+ border-bottom:1px solid var(--line);
+}
+.pf-reminder>.icon-btn{margin-bottom:3px}
+.pf-reminder>:nth-child(n+3){grid-column:1/-1}
+@media(max-width:520px),(max-height:500px){
+ .planning-form form{max-height:calc(94dvh - 2px)}
+ dialog.planning-form{max-height:94dvh;max-width:96vw}
+ .pf-head,.pf-foot,.pf-ask{padding-block:10px;gap:6px}
+ .planning-form .primary,.planning-form .secondary{padding:9px 11px;font-size:14px}
+ .pf-box{padding-inline:10px}
+ .pf-grid>.secondary{justify-self:start}
+}
