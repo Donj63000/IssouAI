@@ -41,7 +41,7 @@ Les formulations courantes peuvent être résolues directement par le service lo
 
 ## Vérifications reproductibles
 
-Depuis la racine du dépôt, réutilise les options de compilation du [README](../README.md). Le diagnostic crée un profil temporaire distinct sous `target\diagnostics`. Le parcours de la fenêtre vérifie les formulaires et les commandes de dialogue locales. Les deux tests facultatifs suivants utilisent respectivement le modèle local 9B et les composants vocaux français du PC.
+Depuis la racine du dépôt, réutilise les options de compilation du [guide de compilation](fabrication.md#tests-automatiques). Le diagnostic crée un profil temporaire distinct sous `target\diagnostics`. Le parcours de la fenêtre vérifie les formulaires et les commandes de dialogue locales. Les deux tests facultatifs suivants utilisent respectivement le modèle local 9B et les composants vocaux français du PC.
 
 ```powershell
 cargo test --locked --offline --release --lib planning -- --test-threads=1

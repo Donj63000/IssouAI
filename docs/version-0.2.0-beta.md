@@ -34,4 +34,4 @@ L’exécutable n’est pas signé. Windows peut indiquer un éditeur inconnu. S
 | Dev | Animation Python sur quatre demandes, correction d’un convertisseur Rust et application de stocks Tk/SQLite |
 | Réparation | Restauration d’une DLL du moteur et conservation des données témoins au retrait de la copie de test |
 
-Les journaux bruts restent sur la machine de test. [Reproduire les essais](../README.md#tests-automatiques) · [Composants et licences](../resources/Composants.txt)
+Les journaux bruts restent sur la machine de test. [Reproduire les essais](fabrication.md#tests-automatiques) · [Composants et licences](../resources/Composants.txt)

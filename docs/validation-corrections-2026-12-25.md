@@ -137,7 +137,7 @@ Les journaux locaux sont sous `target/mesures-memoire`. Les quatre contrôles pr
 | `validationChat3`, `validationChat4` et `validationChat5` | `chat_version_memoire_hors_reseau`, `chat_version_memoire_reelle`, `chat_version_reelle`, `historique_sans_internet_9b` | 4 |
 | `validationReparation2`, `validationReparation3` et `validationReparation4` | `reparation_paquet_et_retrait_isole` | 1 |
 
-Le [README](../README.md) contient les commandes de la suite standard, les prérequis, la fabrication et les options des diagnostics Windows. Pour reproduire les contrôles du chat dans PowerShell à la racine du dépôt avec le modèle 9B disponible, fermer la session normale d’Issou.AI pour libérer le moteur. Deux scénarios envoient des requêtes publiques sur Path of Exile. Les fiches de test restent locales.
+Le [guide de compilation](fabrication.md#tests-automatiques) contient les commandes de la suite standard, les prérequis, la fabrication et les options des diagnostics Windows. Pour reproduire les contrôles du chat dans PowerShell à la racine du dépôt avec le modèle 9B disponible, fermer la session normale d’Issou.AI pour libérer le moteur. Deux scénarios envoient des requêtes publiques sur Path of Exile. Les fiches de test restent locales.
 
 ```powershell
 $env:CARGO_ENCODED_RUSTFLAGS = (('--remap-path-prefix=' + [IO.Path]::GetFullPath($HOME) + '=~/'), '-Ctarget-feature=+crt-static' -join [char]31)

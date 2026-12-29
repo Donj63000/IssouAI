@@ -91,7 +91,7 @@ Les six essais Rust spécialisés de cette fonctionnalité ont été lancés sé
 
 ### Relancer les contrôles
 
-Depuis le dossier du projet, suivre les réglages de compilation du [README](../README.md). Les tests ignorés sont à lancer séparément. Le diagnostic graphique complet se lance depuis la racine du projet une fois l’exécutable compilé, avec le modèle 9B, ses dépendances et la distribution Python du projet. Ceux qui interrogent Exa utilisent des requêtes publiques et consomment le quota du service.
+Depuis le dossier du projet, suivre les réglages de compilation du [guide de compilation](fabrication.md#tests-automatiques). Les tests ignorés sont à lancer séparément. Le diagnostic graphique complet se lance depuis la racine du projet une fois l’exécutable compilé, avec le modèle 9B, ses dépendances et la distribution Python du projet. Ceux qui interrogent Exa utilisent des requêtes publiques et consomment le quota du service.
 
 ```powershell
 cargo test --locked --release --lib -- --test-threads=1

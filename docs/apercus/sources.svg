@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="290" height="62" viewBox="0 0 290 62" role="img" aria-labelledby="titre">
+  <title id="titre">Télécharger le code source de la 0.5.0 bêta avec Planning</title>
+  <defs>
+    <linearGradient id="fond" x2="1" y2="1">
+      <stop stop-color="#312528"/>
+      <stop offset="1" stop-color="#171317"/>
+    </linearGradient>
+  </defs>
+  <rect x="1" y="1" width="288" height="60" rx="14" fill="url(#fond)" stroke="#a4764b"/>
+  <g fill="none" stroke="#ffd28a" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">
+    <path d="m28 24-7 7 7 7m13-14 7 7-7 7m-4-18-5 22"/>
+    <path d="m257 25 6 6-6 6"/>
+  </g>
+  <g font-family="Segoe UI,Arial,sans-serif">
+    <text x="64" y="28" font-size="19" font-weight="700" fill="#fff5df">Code source</text>
+    <text x="64" y="46" font-size="13" fill="#ffd28a">ZIP · 0.5.0 bêta avec Planning</text>
+  </g>
+</svg>

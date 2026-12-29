@@ -85,7 +85,7 @@ Les résultats réseau peuvent changer en fonction du quota et des pages accessi
 
 ## Reproduire les essais
 
-Depuis la racine du projet, reprends les options de compilation Windows du [README](../README.md). Utilise un seul moteur à la fois. Les profils de test et les fichiers synthétiques restent séparés de l’installation personnelle. Le contrôle Internet et les scénarios en ligne consomment du quota chez le fournisseur de recherche.
+Depuis la racine du projet, reprends les options de compilation Windows du [guide de compilation](fabrication.md#tests-automatiques). Utilise un seul moteur à la fois. Les profils de test et les fichiers synthétiques restent séparés de l’installation personnelle. Le contrôle Internet et les scénarios en ligne consomment du quota chez le fournisseur de recherche.
 
 ```powershell
 cargo test --locked --offline --release -j 2 --lib -- --test-threads=1
